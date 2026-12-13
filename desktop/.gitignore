@@ -1,0 +1,8 @@
+node_modules/
+dist/
+browsers/
+app.js
+app.css
+*.exe
+*.sqlite*
+*.part

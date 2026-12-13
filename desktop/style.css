@@ -1,0 +1,142 @@
+@import "tailwindcss" source(none);
+@source "./ui.jsx";
+body {
+  background: #101217;
+  color: #f6f5f9;
+  font:
+    14px/1.5 "Segoe UI",
+    sans-serif;
+  --accent: #ff6479;
+  color-scheme: dark;
+}
+main {
+  max-width: 1380px;
+  margin: auto;
+}
+h1 {
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+h2 {
+  font-weight: 600;
+  font-size: 19px;
+}
+section {
+  background: #191c23;
+  border: 1px solid #30343e;
+  border-radius: 18px;
+  padding: 22px;
+  min-width: 0;
+}
+button,
+input:not([type="checkbox"]) {
+  border: 1px solid #373c48;
+  background: #252933;
+  border-radius: 10px;
+  padding: 11px 16px;
+  min-width: 0;
+}
+input:not([type="checkbox"]) {
+  background: #13161d;
+}
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover:not(:disabled) {
+  filter: brightness(1.2);
+}
+button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+.primary,
+.mark {
+  background: var(--accent);
+  border: 0;
+  color: #24090f;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  width: 37px;
+  height: 37px;
+  font: bold italic 27px Georgia;
+}
+small,
+p {
+  color: #a9b1c3;
+  font-size: 13px;
+}
+p {
+  margin: 6px 0 10px;
+}
+label {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 3px;
+  border-bottom: 1px solid #30343e;
+  cursor: pointer;
+}
+input {
+  accent-color: var(--accent);
+}
+input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+article {
+  background: #222630;
+  padding: 10px 13px;
+  border-radius: 10px;
+}
+strong {
+  color: var(--accent);
+}
+progress {
+  width: 100%;
+  height: 7px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: #343844;
+}
+progress::-webkit-progress-value {
+  background: var(--accent);
+}
+.tiles {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 24px;
+}
+i {
+  width: 46px;
+  height: 64px;
+  border-radius: 10px;
+  background: linear-gradient(145deg, #3d5260, #789b9e);
+  transform: rotate(-14deg);
+}
+i + i {
+  margin-left: -9px;
+  transform: rotate(0);
+  height: 79px;
+  background: linear-gradient(145deg, #ffac8a, #ee526d);
+  z-index: 1;
+  border: 3px solid #191c23;
+}
+i:last-child {
+  height: 64px;
+  transform: rotate(14deg);
+  background: linear-gradient(145deg, #b69dde, #595b94);
+  z-index: 0;
+  border: none;
+}
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #434854 transparent;
+}

@@ -1,0 +1,52 @@
+{
+  "name": "pinharbor",
+  "version": "2.0.0",
+  "description": "Pinterest board download manager",
+  "author": "Pin Harbor",
+  "main": "main.js",
+  "dependencies": {
+    "playwright": "^1.60.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  },
+  "scripts": {
+    "test": "node --test tests.js",
+    "ui": "esbuild ui.jsx --bundle --minify --outfile=app.js && tailwindcss -i style.css -o app.css --minify",
+    "start": "npm run ui && electron .",
+    "dist": "npm run ui && electron-builder --win portable"
+  },
+  "build": {
+    "productName": "Pin Harbor",
+    "asar": false,
+    "files": [
+      "app.*",
+      "index.html",
+      "main.js",
+      "preload.js",
+      "collector.js",
+      "library.js"
+    ],
+    "extraResources": [
+      {
+        "from": "browsers",
+        "to": "browsers",
+        "filter": [
+          "chrome-*/**/*",
+          "chromium-*/**/*",
+          "ffmpeg-*/**/*"
+        ]
+      }
+    ],
+    "win": {
+      "signAndEditExecutable": false
+    }
+  }
+}
